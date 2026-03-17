@@ -14,7 +14,7 @@ export default function TaskRow({ task, readOnly = false }: Props) {
   return (
     <div
       className={`group flex items-start gap-3 px-4 py-3 rounded-lg transition-colors ${
-        task.completed ? 'opacity-50' : 'hover:bg-zinc-900'
+        task.completed ? 'opacity-50' : 'hover:bg-nord-polar-1'
       } ${task.carriedOver && !task.completed ? 'border-l-2 border-nord-yellow/50' : 'border-l-2 border-transparent'}`}
     >
       {!readOnly && (
@@ -22,8 +22,8 @@ export default function TaskRow({ task, readOnly = false }: Props) {
           onClick={() => completeTask(task.id)}
           className={`mt-0.5 flex-shrink-0 w-4 h-4 rounded border transition-colors ${
             task.completed
-              ? 'bg-zinc-600 border-zinc-600'
-              : 'border-zinc-600 hover:border-zinc-400'
+              ? 'bg-nord-polar-3 border-nord-polar-3'
+              : 'border-nord-polar-3 hover:border-zinc-400'
           }`}
           aria-label={task.completed ? 'Mark incomplete' : 'Mark complete'}
         >
@@ -43,7 +43,7 @@ export default function TaskRow({ task, readOnly = false }: Props) {
           <PriorityDot priority={task.priority} />
           <CategoryBadge category={task.category} />
           {task.carriedOver && (
-            <span className="text-xs text-zinc-600 italic">carried over</span>
+            <span className="text-xs text-zinc-400 italic">carried over</span>
           )}
         </div>
       </div>

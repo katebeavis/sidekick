@@ -8,12 +8,13 @@ import { CATEGORY_LABELS, PRIORITY_LABELS } from '../types'
 
 interface Props {
   open: boolean
+  isCheckin: boolean
   onClose: () => void
 }
 
 type PanelState = 'api-key-prompt' | 'chat'
 
-export default function CheckinPanel({ open, onClose }: Props) {
+export default function CheckinPanel({ open, isCheckin, onClose }: Props) {
   const { data, config, setApiKey, markCheckinDone, setDailyFocus, setWeeklyFocus, addTask } = useApp()
 
   const [panelState, setPanelState] = useState<PanelState>(
@@ -54,7 +55,7 @@ export default function CheckinPanel({ open, onClose }: Props) {
     setFocusDraft(data.dailyFocus)
   }, [data.dailyFocus])
 
-  const systemPrompt = buildSystemPrompt(data, config)
+  const systemPrompt = buildSystemPrompt(data, config, isCheckin)
 
   async function handleToolUse(name: string, input: Record<string, unknown>): Promise<unknown> {
     if (name === 'add_task') {
@@ -83,9 +84,12 @@ export default function CheckinPanel({ open, onClose }: Props) {
     setIsLoading(true)
     setError('')
     try {
-      const greeting = await callClaude([], systemPrompt, config.anthropicApiKey, CHECKIN_TOOLS, handleToolUse)
-      setMessages([{ role: 'assistant', content: greeting }])
-      markCheckinDone()
+      const seed = isCheckin
+        ? []
+        : [{ role: 'user' as const, content: "I'd like to chat." }]
+      const greeting = await callClaude(seed, systemPrompt, config.anthropicApiKey, CHECKIN_TOOLS, handleToolUse)
+      setMessages(isCheckin ? [{ role: 'assistant', content: greeting }] : [{ role: 'assistant', content: greeting }])
+      if (isCheckin) markCheckinDone()
     } catch (e) {
       setError(String(e))
     } finally {
@@ -162,7 +166,7 @@ export default function CheckinPanel({ open, onClose }: Props) {
 
   // Always rendered — visibility controlled by `open` so state is never lost on tab switch
   return (
-    <div className={`flex flex-col h-full border-l border-zinc-900 ${open ? '' : 'hidden'}`}>
+    <div className={`flex flex-col h-full border-l border-nord-polar-1 ${open ? '' : 'hidden'}`}>
 
       {panelState === 'api-key-prompt' ? (
         <div className="flex flex-col h-full px-6 py-6 justify-center">
@@ -181,14 +185,14 @@ export default function CheckinPanel({ open, onClose }: Props) {
                 value={keyInput}
                 onChange={(e) => { setKeyInput(e.target.value); setKeyError('') }}
                 placeholder="sk-ant-…"
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg text-sm text-zinc-200 placeholder-zinc-600 px-3 py-2 outline-none focus:border-zinc-600 transition-colors"
+                className="w-full bg-nord-polar-1 border border-nord-polar-3 rounded-lg text-sm text-zinc-200 placeholder-zinc-500 px-3 py-2 outline-none focus:border-nord-polar-3 transition-colors"
               />
               {keyError && <p className="text-xs text-red-400">{keyError}</p>}
               <div className="flex gap-2">
                 <button
                   type="submit"
                   disabled={!keyInput.trim()}
-                  className="flex-1 text-sm bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 text-zinc-200 py-2 rounded-lg transition-colors"
+                  className="flex-1 text-sm bg-nord-polar-3 hover:bg-nord-polar-2 disabled:opacity-40 text-zinc-200 py-2 rounded-lg transition-colors"
                 >
                   Save and start check-in
                 </button>
@@ -206,9 +210,9 @@ export default function CheckinPanel({ open, onClose }: Props) {
       ) : (
         <>
           {/* Header */}
-          <div className="flex-shrink-0 flex items-center justify-between px-4 py-3 border-b border-zinc-900">
+          <div className="flex-shrink-0 flex items-center justify-between px-4 py-3 border-b border-nord-polar-1">
             <span className="text-xs font-medium text-nord-cyan uppercase tracking-wider">
-              Morning check-in
+              {isCheckin ? 'Morning check-in' : 'Chat'}
             </span>
             <button
               onClick={onClose}
@@ -228,8 +232,8 @@ export default function CheckinPanel({ open, onClose }: Props) {
                 <div
                   className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-sm leading-relaxed whitespace-pre-wrap ${
                     msg.role === 'user'
-                      ? 'bg-zinc-800 text-zinc-200 rounded-br-sm'
-                      : 'bg-zinc-900 text-zinc-300 rounded-bl-sm'
+                      ? 'bg-nord-polar-2 text-zinc-200 rounded-br-sm'
+                      : 'bg-nord-polar-1 text-zinc-300 rounded-bl-sm'
                   }`}
                 >
                   {msg.content}
@@ -239,7 +243,7 @@ export default function CheckinPanel({ open, onClose }: Props) {
 
             {isLoading && (
               <div className="flex justify-start">
-                <div className="bg-zinc-900 rounded-2xl rounded-bl-sm px-4 py-3">
+                <div className="bg-nord-polar-1 rounded-2xl rounded-bl-sm px-4 py-3">
                   <span className="flex gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-zinc-600 animate-bounce [animation-delay:0ms]" />
                     <span className="w-1.5 h-1.5 rounded-full bg-zinc-600 animate-bounce [animation-delay:150ms]" />
@@ -254,7 +258,7 @@ export default function CheckinPanel({ open, onClose }: Props) {
           </div>
 
           {/* Capture bar — always visible */}
-          <div className="flex-shrink-0 border-t border-zinc-900 px-4 pt-3 pb-2 space-y-2">
+          <div className="flex-shrink-0 border-t border-nord-polar-1 px-4 pt-3 pb-2 space-y-2">
             {/* Daily focus */}
             <div className="flex items-center gap-2">
               <span className="text-xs text-zinc-600 flex-shrink-0">Focus:</span>
@@ -275,13 +279,13 @@ export default function CheckinPanel({ open, onClose }: Props) {
                 value={newTaskTitle}
                 onChange={(e) => setNewTaskTitle(e.target.value)}
                 placeholder="Capture a task…"
-                className="w-full bg-zinc-900 border border-zinc-800 rounded-lg text-xs text-zinc-200 placeholder-zinc-600 px-2.5 py-1.5 outline-none focus:border-zinc-700 transition-colors"
+                className="w-full bg-nord-polar-1 border border-nord-polar-3 rounded-lg text-xs text-zinc-200 placeholder-zinc-500 px-2.5 py-1.5 outline-none focus:border-nord-polar-3 transition-colors"
               />
               <div className="flex items-center gap-1.5">
                 <select
                   value={newTaskCategory}
                   onChange={(e) => setNewTaskCategory(e.target.value as Category)}
-                  className="flex-1 min-w-0 bg-zinc-800 text-zinc-500 text-xs rounded px-1.5 py-1.5 outline-none border border-zinc-700"
+                  className="flex-1 min-w-0 bg-nord-polar-1 text-zinc-400 text-xs rounded px-1.5 py-1.5 outline-none border border-nord-polar-3"
                 >
                   {(Object.keys(CATEGORY_LABELS) as Category[]).map((c) => (
                     <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>
@@ -290,7 +294,7 @@ export default function CheckinPanel({ open, onClose }: Props) {
                 <select
                   value={newTaskPriority}
                   onChange={(e) => setNewTaskPriority(e.target.value as Priority)}
-                  className="flex-shrink-0 bg-zinc-800 text-zinc-500 text-xs rounded px-1.5 py-1.5 outline-none border border-zinc-700"
+                  className="flex-shrink-0 bg-nord-polar-1 text-zinc-400 text-xs rounded px-1.5 py-1.5 outline-none border border-nord-polar-3"
                 >
                   {(Object.keys(PRIORITY_LABELS) as Priority[]).map((p) => (
                     <option key={p} value={p}>{PRIORITY_LABELS[p]}</option>
@@ -299,7 +303,7 @@ export default function CheckinPanel({ open, onClose }: Props) {
                 <button
                   type="submit"
                   disabled={!newTaskTitle.trim()}
-                  className="flex-shrink-0 text-xs bg-zinc-700 hover:bg-zinc-600 disabled:opacity-30 text-zinc-300 px-3 py-1.5 rounded-lg transition-colors"
+                  className="flex-shrink-0 text-xs bg-nord-polar-3 hover:bg-nord-polar-2 disabled:opacity-30 text-zinc-300 px-3 py-1.5 rounded-lg transition-colors"
                 >
                   Add
                 </button>
@@ -308,7 +312,7 @@ export default function CheckinPanel({ open, onClose }: Props) {
           </div>
 
           {/* Input */}
-          <div className="flex-shrink-0 border-t border-zinc-900 px-4 py-3 flex items-end gap-2">
+          <div className="flex-shrink-0 border-t border-nord-polar-1 px-4 py-3 flex items-end gap-2">
             <textarea
               ref={inputRef}
               value={input}
@@ -317,7 +321,7 @@ export default function CheckinPanel({ open, onClose }: Props) {
               placeholder="Reply…"
               rows={1}
               disabled={isLoading}
-              className="flex-1 bg-zinc-900 border border-zinc-800 rounded-xl text-sm text-zinc-200 placeholder-zinc-600 px-3 py-2 outline-none focus:border-nord-cyan/50 resize-none transition-colors disabled:opacity-50 overflow-hidden"
+              className="flex-1 bg-nord-polar-1 border border-nord-polar-3 rounded-xl text-sm text-zinc-200 placeholder-zinc-500 px-3 py-2 outline-none focus:border-nord-cyan/50 resize-none transition-colors disabled:opacity-50 overflow-hidden"
             />
             <div className="flex flex-col gap-1.5 flex-shrink-0">
               <button
@@ -332,7 +336,7 @@ export default function CheckinPanel({ open, onClose }: Props) {
               </button>
               <button
                 onClick={handleDone}
-                className="w-8 h-8 flex items-center justify-center text-zinc-600 hover:text-zinc-400 hover:bg-zinc-900 rounded-lg transition-colors"
+                className="w-8 h-8 flex items-center justify-center text-zinc-500 hover:text-zinc-300 hover:bg-nord-polar-1 rounded-lg transition-colors"
                 title="Done with check-in"
                 aria-label="Done"
               >

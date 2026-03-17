@@ -1,7 +1,7 @@
 import type { AppData, Config } from '../types'
 import { CATEGORY_LABELS } from '../types'
 
-export function buildSystemPrompt(data: AppData, config: Config): string {
+export function buildSystemPrompt(data: AppData, config: Config, isCheckin = true): string {
   const today = new Date()
   const dateStr = today.toLocaleDateString('en-GB', {
     weekday: 'long',
@@ -68,13 +68,24 @@ export function buildSystemPrompt(data: AppData, config: Config): string {
     ? `3. It's ${isMonday ? 'Monday — the start of the week' : 'the start of a fresh week'}. Ask what they want to have achieved by Friday. Keep it open: "What would make this a good week for you?" Capture each goal with add_task (view: this-week). Also ask if there's an overall theme or focus for the week and set it with set_weekly_focus.`
     : `3. Use the weekly goals as context — gently connect today's work to the bigger picture without being preachy.`
 
+  if (isCheckin) {
+    sections.push(
+      `Your role in this morning check-in:`,
+      `1. Start warm — ask how they're feeling. Offer a couple of quick options (good / okay / overwhelmed) but free text is fine too.`,
+      `2. Surface any unfinished or carried-over tasks. Help the user decide what comes forward today, what gets parked, what gets dropped.`,
+      weeklyGoalStep,
+      `4. Help them land on one clear daily focus (a single sentence intention for the day).`,
+      `5. Ask if there's anything new to capture before the day starts.`,
+    )
+  } else {
+    sections.push(
+      `The morning check-in is already done for today. The user has opened a chat to talk through something on their mind.`,
+      `Open with a single short question: "What's on your mind?"`,
+      `Follow their lead from there — this could be anything: thinking out loud, working through a problem, capturing something new.`,
+    )
+  }
+
   sections.push(
-    `Your role in this morning check-in:`,
-    `1. Start warm — ask how they're feeling. Offer a couple of quick options (good / okay / overwhelmed) but free text is fine too.`,
-    `2. Surface any unfinished or carried-over tasks. Help the user decide what comes forward today, what gets parked, what gets dropped.`,
-    weeklyGoalStep,
-    `4. Help them land on one clear daily focus (a single sentence intention for the day).`,
-    `5. Ask if there's anything new to capture before the day starts.`,
     ``,
     `Important behaviour:`,
     `- Be warm and direct — like a thoughtful colleague, not a productivity bot.`,

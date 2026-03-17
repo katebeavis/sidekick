@@ -5,6 +5,10 @@ export default {
     extend: {
       colors: {
         nord: {
+          'polar-0': '#2e3440',
+          'polar-1': '#3b4252',
+          'polar-2': '#434c5e',
+          'polar-3': '#4c566a',
           red:       '#bf616a',
           orange:    '#d08770',
           yellow:    '#ebcb8b',

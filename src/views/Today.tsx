@@ -21,9 +21,9 @@ export default function Today({ onOpenCheckin }: Props) {
     <div className="flex flex-col h-full">
       <div className="flex-1 overflow-auto px-6 py-6 space-y-6">
 
-        {/* Check-in banner */}
-        {needsCheckin && (
-          <div className="flex items-center justify-between px-4 py-3 rounded-lg bg-zinc-900 border border-zinc-800">
+        {/* Check-in banner / open chat */}
+        {needsCheckin ? (
+          <div className="flex items-center justify-between px-4 py-3 rounded-lg bg-nord-polar-1 border border-nord-polar-3">
             <span className="text-sm text-zinc-400">Morning check-in ready</span>
             <button
               onClick={onOpenCheckin}
@@ -32,11 +32,20 @@ export default function Today({ onOpenCheckin }: Props) {
               Start check-in
             </button>
           </div>
+        ) : (
+          <div className="flex justify-end">
+            <button
+              onClick={onOpenCheckin}
+              className="text-xs bg-nord-orange/15 hover:bg-nord-orange/25 text-nord-orange px-3 py-1.5 rounded transition-colors"
+            >
+              Open chat
+            </button>
+          </div>
         )}
 
         {/* Daily focus */}
         <div>
-          <label className="block text-xs font-medium text-zinc-600 uppercase tracking-wider mb-2">
+          <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-2">
             Today's focus
           </label>
           <input
@@ -45,13 +54,13 @@ export default function Today({ onOpenCheckin }: Props) {
             onChange={(e) => setFocusInput(e.target.value)}
             onBlur={() => setDailyFocus(focusInput)}
             placeholder="What's the one thing that matters today?"
-            className="w-full bg-transparent text-zinc-200 text-base placeholder-zinc-700 outline-none border-b border-zinc-800 focus:border-zinc-600 pb-2 transition-colors"
+            className="w-full bg-transparent text-zinc-200 text-base placeholder-zinc-600 outline-none border-b border-nord-polar-3 focus:border-nord-polar-3 pb-2 transition-colors"
           />
         </div>
 
         {/* Task list */}
         <div>
-          <label className="block text-xs font-medium text-zinc-600 uppercase tracking-wider mb-2">
+          <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-2">
             Tasks
           </label>
 
@@ -80,7 +89,7 @@ export default function Today({ onOpenCheckin }: Props) {
           ) : (
             <button
               onClick={() => setAddingTask(true)}
-              className="mt-3 flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-400 transition-colors px-4"
+              className="mt-3 flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors px-4"
             >
               <span className="text-lg leading-none">+</span> Add task
             </button>
@@ -90,9 +99,9 @@ export default function Today({ onOpenCheckin }: Props) {
 
       {/* Progress counter */}
       {tasks.length > 0 && (
-        <div className="flex-shrink-0 px-6 py-3 border-t border-zinc-900">
+        <div className="flex-shrink-0 px-6 py-3 border-t border-nord-polar-1">
           <div className="flex items-center gap-3">
-            <div className="flex-1 h-1 bg-zinc-900 rounded-full overflow-hidden">
+            <div className="flex-1 h-1 bg-nord-polar-1 rounded-full overflow-hidden">
               <div
                 className="h-full bg-nord-green rounded-full transition-all"
                 style={{ width: `${(completed / tasks.length) * 100}%` }}

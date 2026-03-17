@@ -18,7 +18,7 @@ export default function WeekRolloverModal({ onGoToThisWeek }: Props) {
 
   return (
     <div className="fixed inset-0 bg-black/60 flex items-center justify-center z-50 px-4">
-      <div className="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 max-w-sm w-full space-y-4">
+      <div className="bg-nord-polar-1 border border-nord-polar-3 rounded-2xl p-6 max-w-sm w-full space-y-4">
         <div>
           <h2 className="text-nord-cyan font-semibold text-base mb-1">New week</h2>
           <p className="text-sm text-zinc-500">

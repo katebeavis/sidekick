@@ -14,7 +14,7 @@ const labels: Record<Priority, string> = {
 
 export default function PriorityDot({ priority }: { priority: Priority }) {
   return (
-    <span className="inline-flex items-center gap-1 text-xs text-zinc-500">
+    <span className="inline-flex items-center gap-1 text-xs text-zinc-400">
       <span className={`w-1.5 h-1.5 rounded-full ${styles[priority]}`} />
       {labels[priority]}
     </span>

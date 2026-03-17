@@ -34,9 +34,9 @@ export default function App() {
   }, [needsCheckin])
 
   return (
-    <div className="flex flex-col h-full bg-zinc-950">
+    <div className="flex flex-col h-full bg-nord-polar-2">
       {/* Tab bar */}
-      <nav className="flex border-b border-zinc-800 px-4">
+      <nav className="flex border-b border-nord-polar-0 px-4 bg-nord-polar-1">
         {TABS.map((tab) => (
           <button
             key={tab.id}
@@ -44,7 +44,7 @@ export default function App() {
             className={`relative px-4 py-3 text-sm font-medium transition-colors ${
               activeTab === tab.id
                 ? 'text-nord-cyan border-b-2 border-nord-cyan -mb-px'
-                : 'text-zinc-500 hover:text-zinc-300'
+                : 'text-zinc-400 hover:text-zinc-200'
             }`}
           >
             {tab.label}
@@ -68,8 +68,8 @@ export default function App() {
         </main>
 
         {/* Always mounted so conversation state survives tab switches */}
-        <div className={checkinOpen ? 'w-[420px] flex-shrink-0' : 'hidden'}>
-          <CheckinPanel open={checkinOpen} onClose={() => setCheckinOpen(false)} />
+        <div className={checkinOpen ? 'w-[420px] flex-shrink-0 bg-nord-polar-0' : 'hidden'}>
+          <CheckinPanel open={checkinOpen} isCheckin={needsCheckin} onClose={() => setCheckinOpen(false)} />
         </div>
       </div>
 

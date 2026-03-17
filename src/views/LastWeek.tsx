@@ -34,7 +34,7 @@ export default function LastWeek() {
         <div className="space-y-6 -mx-2">
           {grouped.map(({ category, tasks }) => (
             <div key={category}>
-              <p className="text-xs text-zinc-600 px-4 mb-1 font-medium">
+              <p className="text-xs text-zinc-400 px-4 mb-1 font-medium">
                 {CATEGORY_LABELS[category]}
               </p>
               {tasks.map((task) => (
@@ -47,7 +47,7 @@ export default function LastWeek() {
 
       {/* Reflection */}
       <div>
-        <label className="block text-xs font-medium text-zinc-600 uppercase tracking-wider mb-2">
+        <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-2">
           Reflection
         </label>
         <textarea
@@ -56,7 +56,7 @@ export default function LastWeek() {
           onBlur={() => setReflection(reflectionInput)}
           placeholder="How did the week go?"
           rows={4}
-          className="w-full bg-zinc-900 border border-zinc-800 rounded-lg text-sm text-zinc-300 placeholder-zinc-700 p-3 outline-none focus:border-zinc-700 resize-none transition-colors"
+          className="w-full bg-nord-polar-1 border border-nord-polar-3 rounded-lg text-sm text-zinc-300 placeholder-zinc-600 p-3 outline-none focus:border-nord-polar-3 resize-none transition-colors"
         />
       </div>
     </div>

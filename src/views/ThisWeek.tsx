@@ -24,7 +24,7 @@ export default function ThisWeek() {
 
       {/* Weekly focus */}
       <div>
-        <label className="block text-xs font-medium text-zinc-600 uppercase tracking-wider mb-2">
+        <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-2">
           This week's focus
         </label>
         <input
@@ -33,13 +33,13 @@ export default function ThisWeek() {
           onChange={(e) => setFocusInput(e.target.value)}
           onBlur={() => setWeeklyFocus(focusInput)}
           placeholder="What does a good week look like?"
-          className="w-full bg-transparent text-zinc-200 text-base placeholder-zinc-700 outline-none border-b border-zinc-800 focus:border-zinc-600 pb-2 transition-colors"
+          className="w-full bg-transparent text-zinc-200 text-base placeholder-zinc-600 outline-none border-b border-nord-polar-3 focus:border-nord-polar-3 pb-2 transition-colors"
         />
       </div>
 
       {/* Goals by category */}
       <div>
-        <label className="block text-xs font-medium text-zinc-600 uppercase tracking-wider mb-3">
+        <label className="block text-xs font-medium text-zinc-400 uppercase tracking-wider mb-3">
           Goals
         </label>
 
@@ -50,7 +50,7 @@ export default function ThisWeek() {
         <div className="space-y-6 -mx-2">
           {grouped.map(({ category, tasks: catTasks }) => (
             <div key={category}>
-              <p className="text-xs text-zinc-600 px-4 mb-1 font-medium">
+              <p className="text-xs text-zinc-400 px-4 mb-1 font-medium">
                 {CATEGORY_LABELS[category]}
               </p>
               {catTasks.map((task) => (
@@ -67,7 +67,7 @@ export default function ThisWeek() {
         ) : (
           <button
             onClick={() => setAddingTask(true)}
-            className="mt-4 flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-400 transition-colors px-4"
+            className="mt-4 flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors px-4"
           >
             <span className="text-lg leading-none">+</span> Add goal
           </button>

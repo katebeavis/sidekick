@@ -26,7 +26,7 @@ export default function AddTaskForm({ defaultView, onDone }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-2 p-4 bg-zinc-900 rounded-lg border border-zinc-800">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-2 p-4 bg-nord-polar-1 rounded-lg border border-nord-polar-3">
       <input
         autoFocus
         type="text"
@@ -39,7 +39,7 @@ export default function AddTaskForm({ defaultView, onDone }: Props) {
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value as Category)}
-          className="bg-zinc-800 text-zinc-400 text-xs rounded px-2 py-1 outline-none border border-zinc-700"
+          className="bg-nord-polar-0 text-zinc-400 text-xs rounded px-2 py-1 outline-none border border-nord-polar-3"
         >
           {CATEGORIES.map((c) => (
             <option key={c} value={c}>{CATEGORY_LABELS[c]}</option>
@@ -49,7 +49,7 @@ export default function AddTaskForm({ defaultView, onDone }: Props) {
         <select
           value={priority}
           onChange={(e) => setPriority(e.target.value as Priority)}
-          className="bg-zinc-800 text-zinc-400 text-xs rounded px-2 py-1 outline-none border border-zinc-700"
+          className="bg-nord-polar-0 text-zinc-400 text-xs rounded px-2 py-1 outline-none border border-nord-polar-3"
         >
           {PRIORITIES.map((p) => (
             <option key={p} value={p}>{PRIORITY_LABELS[p]}</option>
@@ -67,7 +67,7 @@ export default function AddTaskForm({ defaultView, onDone }: Props) {
           <button
             type="submit"
             disabled={!title.trim()}
-            className="text-xs bg-zinc-700 hover:bg-zinc-600 disabled:opacity-40 text-zinc-200 px-3 py-1 rounded transition-colors"
+            className="text-xs bg-nord-polar-3 hover:bg-nord-polar-2 disabled:opacity-40 text-zinc-200 px-3 py-1 rounded transition-colors"
           >
             Add
           </button>
