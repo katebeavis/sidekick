@@ -7,17 +7,20 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "tauri": "tauri"
+    "tauri": "tauri",
+    "server": "node server.js"
   },
   "dependencies": {
     "react": "^18",
     "react-dom": "^18",
     "@tauri-apps/api": "^2",
     "@tauri-apps/plugin-fs": "^2",
-    "@tauri-apps/plugin-http": "^2"
+    "@tauri-apps/plugin-http": "^2",
+    "express": "^4"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2",
+    "@types/express": "^4",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "@vitejs/plugin-react": "^4",

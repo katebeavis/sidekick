@@ -20,7 +20,7 @@ export default function ThisWeek() {
   })).filter((g) => g.tasks.length > 0)
 
   return (
-    <div className="overflow-auto px-6 py-6 space-y-6">
+    <div className="overflow-auto px-4 sm:px-6 py-6 space-y-6">
 
       {/* Weekly focus */}
       <div>
@@ -33,7 +33,7 @@ export default function ThisWeek() {
           onChange={(e) => setFocusInput(e.target.value)}
           onBlur={() => setWeeklyFocus(focusInput)}
           placeholder="What does a good week look like?"
-          className="w-full bg-transparent text-zinc-200 text-base placeholder-zinc-600 outline-none border-b border-nord-polar-3 focus:border-nord-polar-3 pb-2 transition-colors"
+          className="w-full bg-transparent text-zinc-200 text-base placeholder-zinc-500 outline-none border-b border-nord-polar-3 focus:border-nord-polar-3 pb-2 transition-colors"
         />
       </div>
 
@@ -44,7 +44,7 @@ export default function ThisWeek() {
         </label>
 
         {grouped.length === 0 && !addingTask && (
-          <p className="text-sm text-zinc-700 px-4 py-3">No goals set for this week.</p>
+          <p className="text-sm text-zinc-300 px-4 py-3">No goals set for this week.</p>
         )}
 
         <div className="space-y-6 -mx-2">

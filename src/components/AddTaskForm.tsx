@@ -33,7 +33,7 @@ export default function AddTaskForm({ defaultView, onDone }: Props) {
         placeholder="Task title…"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        className="bg-transparent text-sm text-zinc-200 placeholder-zinc-600 outline-none"
+        className="bg-transparent text-sm text-zinc-200 placeholder-zinc-500 outline-none"
       />
       <div className="flex items-center gap-3 flex-wrap">
         <select
@@ -60,7 +60,7 @@ export default function AddTaskForm({ defaultView, onDone }: Props) {
           <button
             type="button"
             onClick={onDone}
-            className="text-xs text-zinc-600 hover:text-zinc-400 transition-colors"
+            className="text-xs text-zinc-400 hover:text-zinc-200 transition-colors"
           >
             Cancel
           </button>

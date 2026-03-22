@@ -16,7 +16,7 @@ export default function ParkingLot() {
   }
 
   return (
-    <div className="overflow-auto px-6 py-6 space-y-5">
+    <div className="overflow-auto px-4 sm:px-6 py-6 space-y-5">
 
       {/* Quick-add */}
       <form onSubmit={handleAdd} className="flex items-center gap-2">
@@ -52,7 +52,7 @@ export default function ParkingLot() {
                 <CategoryBadge category={item.category} />
               )}
 
-              <div className="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="flex items-center gap-1 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                 <button
                   onClick={() => promoteTask(item.id, 'today')}
                   className="text-xs text-zinc-400 hover:text-zinc-200 px-2 py-1 rounded hover:bg-nord-polar-3 transition-colors"
@@ -69,7 +69,7 @@ export default function ParkingLot() {
                 </button>
                 <button
                   onClick={() => deleteTask(item.id)}
-                  className="text-zinc-700 hover:text-zinc-500 transition-colors px-1"
+                  className="text-zinc-500 hover:text-zinc-300 transition-colors px-1"
                   aria-label="Delete"
                 >
                   <svg viewBox="0 0 16 16" fill="none" className="w-3.5 h-3.5">

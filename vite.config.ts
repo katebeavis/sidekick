@@ -20,5 +20,8 @@ export default defineConfig({
     watch: {
       ignored: ['**/src-tauri/**'],
     },
+    // In web dev mode (no Tauri host), proxy /api calls to the Express server.
+    // Not applied during `npm run tauri dev` where host is set.
+    ...(host ? {} : { proxy: { '/api': 'http://localhost:3000' } }),
   },
 })

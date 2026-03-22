@@ -15,7 +15,7 @@ interface Props {
 type PanelState = 'api-key-prompt' | 'chat'
 
 export default function CheckinPanel({ open, isCheckin, onClose }: Props) {
-  const { data, config, setApiKey, markCheckinDone, setDailyFocus, setWeeklyFocus, addTask } = useApp()
+  const { data, config, setApiKey, markCheckinDone, setDailyFocus, setWeeklyFocus, addTask, reloadData } = useApp()
 
   const [panelState, setPanelState] = useState<PanelState>(
     config.anthropicApiKey ? 'chat' : 'api-key-prompt',
@@ -87,7 +87,7 @@ export default function CheckinPanel({ open, isCheckin, onClose }: Props) {
       const seed = isCheckin
         ? []
         : [{ role: 'user' as const, content: "I'd like to chat." }]
-      const greeting = await callClaude(seed, systemPrompt, config.anthropicApiKey, CHECKIN_TOOLS, handleToolUse)
+      const greeting = await callClaude(seed, systemPrompt, config.anthropicApiKey, CHECKIN_TOOLS, handleToolUse, reloadData)
       setMessages(isCheckin ? [{ role: 'assistant', content: greeting }] : [{ role: 'assistant', content: greeting }])
       if (isCheckin) markCheckinDone()
     } catch (e) {
@@ -118,7 +118,7 @@ export default function CheckinPanel({ open, isCheckin, onClose }: Props) {
     setIsLoading(true)
     setError('')
     try {
-      const reply = await callClaude(next, systemPrompt, config.anthropicApiKey, CHECKIN_TOOLS, handleToolUse)
+      const reply = await callClaude(next, systemPrompt, config.anthropicApiKey, CHECKIN_TOOLS, handleToolUse, reloadData)
       setMessages([...next, { role: 'assistant', content: reply }])
     } catch (e) {
       setError(String(e))
@@ -173,7 +173,7 @@ export default function CheckinPanel({ open, isCheckin, onClose }: Props) {
           <div className="max-w-sm mx-auto w-full space-y-4">
             <div>
               <h3 className="text-zinc-200 font-medium mb-1">Anthropic API key</h3>
-              <p className="text-sm text-zinc-500">
+              <p className="text-sm text-zinc-300">
                 The morning check-in uses Claude. Paste your API key to get started — it's saved
                 locally to <code className="text-zinc-400">~/.sidekick/config.json</code>.
               </p>
@@ -199,7 +199,7 @@ export default function CheckinPanel({ open, isCheckin, onClose }: Props) {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="text-sm text-zinc-600 hover:text-zinc-400 px-3 transition-colors"
+                  className="text-sm text-zinc-400 hover:text-zinc-200 px-3 transition-colors"
                 >
                   Cancel
                 </button>
@@ -216,7 +216,7 @@ export default function CheckinPanel({ open, isCheckin, onClose }: Props) {
             </span>
             <button
               onClick={onClose}
-              className="text-zinc-600 hover:text-zinc-400 transition-colors"
+              className="text-zinc-400 hover:text-zinc-200 transition-colors"
               aria-label="Close"
             >
               <svg viewBox="0 0 16 16" fill="none" className="w-4 h-4">
@@ -261,14 +261,14 @@ export default function CheckinPanel({ open, isCheckin, onClose }: Props) {
           <div className="flex-shrink-0 border-t border-nord-polar-1 px-4 pt-3 pb-2 space-y-2">
             {/* Daily focus */}
             <div className="flex items-center gap-2">
-              <span className="text-xs text-zinc-600 flex-shrink-0">Focus:</span>
+              <span className="text-xs text-zinc-300 flex-shrink-0">Focus:</span>
               <input
                 type="text"
                 value={focusDraft}
                 onChange={(e) => setFocusDraft(e.target.value)}
                 onBlur={() => { if (focusDraft.trim()) setDailyFocus(focusDraft.trim()) }}
                 placeholder="Set today's focus…"
-                className="flex-1 bg-transparent text-xs text-zinc-300 placeholder-zinc-700 outline-none"
+                className="flex-1 bg-transparent text-xs text-zinc-300 placeholder-zinc-500 outline-none"
               />
             </div>
 

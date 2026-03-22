@@ -18,18 +18,18 @@ export default function LastWeek() {
   })).filter((g) => g.tasks.length > 0)
 
   return (
-    <div className="overflow-auto px-6 py-6 space-y-6">
+    <div className="overflow-auto px-4 sm:px-6 py-6 space-y-6">
 
       <div className="flex items-baseline gap-3">
         <h2 className="text-base font-semibold text-zinc-300">Last Week</h2>
         {weekId && (
-          <span className="text-xs text-zinc-600">{weekId}</span>
+          <span className="text-xs text-zinc-300">{weekId}</span>
         )}
       </div>
 
       {/* Completed tasks by category */}
       {grouped.length === 0 ? (
-        <p className="text-sm text-zinc-700 px-4 py-3">No completed tasks recorded for last week.</p>
+        <p className="text-sm text-zinc-300 px-4 py-3">No completed tasks recorded for last week.</p>
       ) : (
         <div className="space-y-6 -mx-2">
           {grouped.map(({ category, tasks }) => (
@@ -56,7 +56,7 @@ export default function LastWeek() {
           onBlur={() => setReflection(reflectionInput)}
           placeholder="How did the week go?"
           rows={4}
-          className="w-full bg-nord-polar-1 border border-nord-polar-3 rounded-lg text-sm text-zinc-300 placeholder-zinc-600 p-3 outline-none focus:border-nord-polar-3 resize-none transition-colors"
+          className="w-full bg-nord-polar-1 border border-nord-polar-3 rounded-lg text-sm text-zinc-300 placeholder-zinc-500 p-3 outline-none focus:border-nord-polar-3 resize-none transition-colors"
         />
       </div>
     </div>

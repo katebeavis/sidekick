@@ -51,7 +51,7 @@ export default function TaskRow({ task, readOnly = false }: Props) {
       {!readOnly && (
         <button
           onClick={() => deleteTask(task.id)}
-          className="opacity-0 group-hover:opacity-100 flex-shrink-0 text-zinc-600 hover:text-zinc-400 transition-opacity"
+          className="sm:opacity-0 sm:group-hover:opacity-100 flex-shrink-0 text-zinc-500 hover:text-zinc-300 transition-opacity"
           aria-label="Delete task"
         >
           <svg viewBox="0 0 16 16" fill="none" className="w-4 h-4">

@@ -19,7 +19,7 @@ export default function Today({ onOpenCheckin }: Props) {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex-1 overflow-auto px-6 py-6 space-y-6">
+      <div className="flex-1 overflow-auto px-4 sm:px-6 py-6 space-y-6">
 
         {/* Check-in banner / open chat */}
         {needsCheckin ? (
@@ -54,7 +54,7 @@ export default function Today({ onOpenCheckin }: Props) {
             onChange={(e) => setFocusInput(e.target.value)}
             onBlur={() => setDailyFocus(focusInput)}
             placeholder="What's the one thing that matters today?"
-            className="w-full bg-transparent text-zinc-200 text-base placeholder-zinc-600 outline-none border-b border-nord-polar-3 focus:border-nord-polar-3 pb-2 transition-colors"
+            className="w-full bg-transparent text-zinc-200 text-base placeholder-zinc-500 outline-none border-b border-nord-polar-3 focus:border-nord-polar-3 pb-2 transition-colors"
           />
         </div>
 
@@ -65,7 +65,7 @@ export default function Today({ onOpenCheckin }: Props) {
           </label>
 
           {incomplete.length === 0 && completedTasks.length === 0 && !addingTask && (
-            <p className="text-sm text-zinc-700 px-4 py-3">No tasks yet.</p>
+            <p className="text-sm text-zinc-300 px-4 py-3">No tasks yet.</p>
           )}
 
           <div className="-mx-2">
@@ -99,7 +99,7 @@ export default function Today({ onOpenCheckin }: Props) {
 
       {/* Progress counter */}
       {tasks.length > 0 && (
-        <div className="flex-shrink-0 px-6 py-3 border-t border-nord-polar-1">
+        <div className="flex-shrink-0 px-4 sm:px-6 py-3 border-t border-nord-polar-1">
           <div className="flex items-center gap-3">
             <div className="flex-1 h-1 bg-nord-polar-1 rounded-full overflow-hidden">
               <div
@@ -107,7 +107,7 @@ export default function Today({ onOpenCheckin }: Props) {
                 style={{ width: `${(completed / tasks.length) * 100}%` }}
               />
             </div>
-            <span className="text-xs text-zinc-600 tabular-nums">
+            <span className="text-xs text-zinc-300 tabular-nums">
               {completed}/{tasks.length}
             </span>
           </div>

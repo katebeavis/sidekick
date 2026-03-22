@@ -31,13 +31,35 @@ interface ApiResponse {
 const MODEL = 'claude-sonnet-4-20250514'
 const API_URL = 'https://api.anthropic.com/v1/messages'
 
+function isTauri(): boolean {
+  return typeof window !== 'undefined' && '__TAURI__' in window
+}
+
 export async function callClaude(
   messages: Message[],
   systemPrompt: string,
   apiKey: string,
   tools?: ToolDefinition[],
   onToolUse?: (name: string, input: Record<string, unknown>) => Promise<unknown>,
+  onDataChanged?: () => Promise<void>,
 ): Promise<string> {
+  // ── Web mode: proxy through Express server ────────────────────────────────
+  if (!isTauri()) {
+    const res = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages, systemPrompt, tools }),
+    })
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ error: res.statusText }))
+      throw new Error(err.error || `Server error ${res.status}`)
+    }
+    const { reply, dataChanged } = await res.json()
+    if (dataChanged) await onDataChanged?.()
+    return reply
+  }
+
+  // ── Tauri mode: call Anthropic directly from the browser ──────────────────
   // Seed the conversation if empty
   let apiMessages: ApiMessage[] = messages.length === 0
     ? [{ role: 'user', content: 'Begin the morning check-in.' }]

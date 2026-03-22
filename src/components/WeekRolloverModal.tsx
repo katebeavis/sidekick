@@ -21,7 +21,7 @@ export default function WeekRolloverModal({ onGoToThisWeek }: Props) {
       <div className="bg-nord-polar-1 border border-nord-polar-3 rounded-2xl p-6 max-w-sm w-full space-y-4">
         <div>
           <h2 className="text-nord-cyan font-semibold text-base mb-1">New week</h2>
-          <p className="text-sm text-zinc-500">
+          <p className="text-sm text-zinc-300">
             {lastWeek.weekId || 'Last week'} is wrapped up.
           </p>
         </div>
@@ -40,7 +40,7 @@ export default function WeekRolloverModal({ onGoToThisWeek }: Props) {
         </div>
 
         {carriedCount > 0 && (
-          <p className="text-xs text-zinc-600">
+          <p className="text-xs text-zinc-300">
             Carried-over tasks are waiting in Today. You can triage them during your morning check-in.
           </p>
         )}
@@ -54,7 +54,7 @@ export default function WeekRolloverModal({ onGoToThisWeek }: Props) {
           </button>
           <button
             onClick={acknowledgeRollover}
-            className="text-sm text-zinc-600 hover:text-zinc-400 px-3 transition-colors"
+            className="text-sm text-zinc-400 hover:text-zinc-200 px-3 transition-colors"
           >
             Dismiss
           </button>

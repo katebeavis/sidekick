@@ -36,6 +36,8 @@ interface AppContextValue {
   setPersonalContext: (text: string) => void
   // Week rollover
   acknowledgeRollover: () => void
+  // Reload data + config from storage (used after server-side tool calls in web mode)
+  reloadData: () => Promise<void>
 }
 
 const AppContext = createContext<AppContextValue | null>(null)
@@ -214,9 +216,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
     update((prev) => ({ ...prev, currentWeekId: getWeekId() }))
   }, [update])
 
+  const reloadData = useCallback(async () => {
+    const [appData, cfg] = await Promise.all([loadAppData(), loadConfig()])
+    setData(applyDayAndWeekTransitions(appData))
+    setConfig({ ...cfg, personalContext: cfg.personalContext ?? '' })
+  }, [])
+
   if (isLoading) {
     return (
-      <div className="flex items-center justify-center h-full text-zinc-600 text-sm">
+      <div className="flex items-center justify-center h-full text-zinc-400 text-sm">
         Loading…
       </div>
     )
@@ -253,6 +261,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setApiKey,
         setPersonalContext,
         acknowledgeRollover,
+        reloadData,
       }}
     >
       {children}
